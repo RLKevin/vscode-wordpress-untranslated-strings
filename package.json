@@ -1,0 +1,160 @@
+{
+  "name": "untranslated-strings-finder",
+  "displayName": "Untranslated Strings Finder",
+  "description": "Scans WordPress theme PHP files for hardcoded strings not wrapped in i18n translation functions.",
+  "version": "0.1.1",
+  "publisher": "untranslated-strings-finder",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RLKevin/vscode-wordpress-untranslated-strings"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/*.php"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "untranslated-strings": [
+        {
+          "id": "untranslatedStringsView",
+          "name": "Untranslated Strings",
+          "icon": "$(search-fuzzy)",
+          "contextualTitle": "Untranslated Strings"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "untranslated-strings",
+          "title": "Untranslated Strings Finder",
+          "icon": "$(globe)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "untranslatedStringsFinder.scan",
+        "title": "Scan for Untranslated Strings",
+        "icon": "$(play)"
+      },
+      {
+        "command": "untranslatedStringsFinder.refresh",
+        "title": "Refresh Scan",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "untranslatedStringsFinder.openFile",
+        "title": "Open File at Location"
+      },
+      {
+        "command": "untranslatedStringsFinder.hideEntry",
+        "title": "Hide This String",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "untranslatedStringsFinder.unhideEntry",
+        "title": "Unhide This String",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "untranslatedStringsFinder.toggleShowHidden",
+        "title": "Show Hidden Strings",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "untranslatedStringsFinder.toggleHideHidden",
+        "title": "Hide Hidden Strings",
+        "icon": "$(eye-closed)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "untranslatedStringsFinder.scan",
+          "when": "view == untranslatedStringsView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "untranslatedStringsFinder.refresh",
+          "when": "view == untranslatedStringsView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "untranslatedStringsFinder.toggleShowHidden",
+          "when": "view == untranslatedStringsView && !untranslatedStringsFinder.showingHidden",
+          "group": "navigation@3"
+        },
+        {
+          "command": "untranslatedStringsFinder.toggleHideHidden",
+          "when": "view == untranslatedStringsView && untranslatedStringsFinder.showingHidden",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "untranslatedStringsFinder.hideEntry",
+          "when": "view == untranslatedStringsView && viewItem == string",
+          "group": "inline@1"
+        },
+        {
+          "command": "untranslatedStringsFinder.hideEntry",
+          "when": "view == untranslatedStringsView && viewItem == string",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "untranslatedStringsFinder.unhideEntry",
+          "when": "view == untranslatedStringsView && viewItem == string-hidden",
+          "group": "inline@1"
+        },
+        {
+          "command": "untranslatedStringsFinder.unhideEntry",
+          "when": "view == untranslatedStringsView && viewItem == string-hidden",
+          "group": "1_actions@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Untranslated Strings Finder",
+      "properties": {
+        "untranslatedStringsFinder.excludePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/vendor/**",
+            "**/.git/**",
+            "**/functions.php",
+            "**/functions/**"
+          ],
+          "description": "Glob patterns for files/folders to exclude from scanning."
+        },
+        "untranslatedStringsFinder.minStringLength": {
+          "type": "number",
+          "default": 2,
+          "description": "Minimum string length to flag as potentially untranslated."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
